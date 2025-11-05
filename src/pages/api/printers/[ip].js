@@ -28,7 +28,7 @@ export default async function handler(req, res) {
     // Cargamos el HTML con Cheerio para extraer info
     const $ = cheerio.load(html);
 
-    // 📊 Ejemplo de extracción (ajustá según el HTML real de la impresora)
+    // Ejemplo de extracción (ajustá según el HTML real de la impresora)
     const model = $("title").text() || "Desconocido";
     const toner = $("td:contains('Toner')").next().text() || "N/A";
     const pagesPrinted = parseInt($("td:contains('Pages')").next().text()) || 0;
